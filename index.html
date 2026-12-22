@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How computer parts are made</title>
+<meta name="claude:search" content="Interactive 3D lessons on how computers and gadgets are made. Take apart eleven machines including a processor, phone, camera and VR headset, tour a chip factory, build a PC, follow data through it, zoom down to atoms, find broken parts and take a quiz. In English and Spanish, read aloud, with a VR view on supported headsets. Copper-coloured page; also a hardware explorer or computer simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eda57c,#2b130b);--ink:light-dark(#2a1008,#ffe9dc);--panel:light-dark(#fff6ef,#40200f);--line:light-dark(#2a100833,#ffe9dc33);--go:light-dark(#0b5a37,#7fe0ae);--goink:light-dark(#fff,#06301c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:600}h2{font-size:28px;line-height:1.1;font-weight:600}
+button,.btn{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:none;padding:8px 14px}
+button[aria-pressed=true]{background:var(--go);color:var(--goink);border-color:var(--go)}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-top:18px;display:flex;gap:10px 16px;align-items:start;justify-content:space-between}#top{display:flex;flex-wrap:wrap;justify-content:end;gap:6px;flex:none;max-width:50%}#top button{background:var(--panel)}@media(max-width:600px){h1{font-size:25px}.game #stage{height:42vh;min-height:300px}.game #info{min-height:0;padding:14px 16px}.game #acts button{padding:8px 11px}}
+#modes{display:flex;gap:6px;overflow-x:auto;padding:12px 3px 0;margin-inline:-3px}#modes button{flex:none;font-weight:600;background:var(--panel)}#modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#tabs:empty{padding:6px}
+[hidden]{display:none!important}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 3px;margin-inline:-3px}#tabs button{flex:none}
+main{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#stage{position:relative;height:min(58vh,640px);min-height:380px;margin-inline:calc(-1*max(16px,3vw));touch-action:none;cursor:grab;overflow:hidden}
+#stage canvas{display:block;width:100%;height:100%}
+#msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+#lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#lines line{stroke:var(--ink);stroke-width:1.2}#lines circle{fill:var(--ink)}
+.tag{position:absolute;left:0;top:0;font-size:13px;font-weight:500;line-height:19px;padding:0 6px;border-radius:4px;background:var(--panel);white-space:nowrap;cursor:pointer;user-select:none}.tag.on{background:var(--go);color:var(--goink)}.tag.sub{cursor:default}
+#all{padding-bottom:32px}#all h2{font-size:22px}#list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#list button{padding:8px 12px}
+#views{position:absolute;right:max(16px,3vw);bottom:6px;display:flex;gap:6px}#views button:not([aria-pressed=true]){background:var(--panel)}#views button{padding:8px 12px}
+#side{display:grid;gap:12px;align-content:center;padding-bottom:28px}
+#nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:center}#nav button{background:var(--panel)}
+#exl{display:block}#exl[hidden]{display:none}input[type=range]{display:block;width:100%;height:32px;accent-color:var(--go);margin:0}
+#info{background:var(--panel);border-radius:12px;padding:18px;min-height:170px}#info h2{font-size:24px}#say{justify-self:start;background:var(--panel)}#acts{display:flex;flex-wrap:wrap;gap:8px}#acts button{background:var(--panel)}#acts .main{background:var(--go);color:var(--goink);font-weight:600}#acts button:disabled{opacity:.5;cursor:default}#info p{margin-top:8px}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px}#stage{height:min(72vh,680px);margin-right:0;margin-left:-3vw}}
+</style>
+<div class="w"><header><h1 data-t="h1">How computer parts are made</h1><div id="top"><button id="lang" lang="es">Español</button><button id="vr" hidden data-t="vr">Enter VR</button></div></header><nav id="modes" aria-label="Activities"></nav><div id="tabs"></div>
+<main><div id="stage"><div id="msg">Loading the 3D models…</div><svg id="lines" aria-hidden="true"></svg><div id="tags"></div><div id="views"><button id="names" aria-pressed="true" data-t="names">Names</button><button data-v="all" data-t="whole">Whole view</button><button data-v="in" aria-label="Zoom in">+</button><button data-v="out" aria-label="Zoom out">−</button></div></div>
+<div id="side"><div id="nav"><button id="prev" data-t="back">Back</button><span id="count"></span><button id="next" data-t="next">Next</button></div><section id="info" aria-live="polite"></section><button id="say" hidden data-t="say">Read aloud</button><div id="acts"></div><label id="exl" for="ex"><span data-t="ex">Take it apart</span><input id="ex" type="range" min="0" max="100" value="100"></label></div></main><section id="all"><h2 id="lh"></h2><div id="list"></div></section></div>
+<style>
+.band{background:#0b4a2f;color:#f1fff7;padding-block:clamp(32px,5vw,60px)}.band>div{display:grid;gap:18px}.band p{max-width:68ch}
+#facts{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#facts b{display:block;font-size:34px;line-height:1.1;font-weight:600;color:#ffc09a}
+.road{padding-block:clamp(32px,5vw,60px)}.road>div{display:grid;gap:16px}
+#road{list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+#road button,#road a{display:block;width:100%;height:100%;text-align:start;text-decoration:none;color:inherit;border-radius:8px;background:var(--panel);border:0;padding:14px}#road b{display:block;font-size:18px;font-weight:600}
+</style>
+<section class="band" id="band"><div class="w"><h2 id="mh"></h2><p id="mt"></p><div id="facts"></div></div></section>
+<section class="road"><div class="w"><h2 data-t="road">From sand to a working computer</h2><ol id="road"></ol><p data-t="note">These are simplified teaching models. Shapes and sizes are adjusted so you can see each part, and figures are typical values that vary by product.</p></div></section>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="data.js"></script><script src="es.js"></script><script src="kit.js"></script><script src="models.js"></script><script src="app.js"></script></body></html>
