@@ -115,4 +115,4 @@ zoom:['Zoom in','From a desk to an atom','Each step goes much smaller than the o
 pc:['Computer','','',[],[
 ['case','Case',''],['psu','Power supply',''],['mobo','Motherboard',''],['cpu','Processor',''],['cooler','Cooler',''],['ram','RAM',''],['ssd','SSD',''],['gpu','Graphics card',''],['cables','Cables',''],['batt','Coin battery',''],['fans','Case fans',''],['mon','Monitor','']]]});
 Object.assign(SUB,{ztran:[['Gate',0,2.7,0],['Insulator',.9,1.52,.9],['Source',-2.4,1.6,.6],['Drain',2.4,1.6,.6],['Channel',0,1.2,1.5],['Silicon',2.6,.4,1.6]],zwire:[['Copper wires',1.6,2.3,1],['Vias join the layers',-.6,1,1.4],['Transistors',1,-.75,1.9]],zdie:[['Cores',-1.9,.25,1.4],['Cache',-1,.25,0],['Graphics',1.9,.25,0],['Input / output',2.9,.25,.6]],zatom:[['Silicon atom',1.2,2.6,1.2],['Shared electrons',0,1.6,1.4]]});
-const type=k=>k==='pc'?'pc':k==='data'||k==='zoom'?'walk':k.endsWith('factory')?'line':'parts';
+const type=k=>k==='pc'||k==='gates'||k==='code'?'pc':['data','zoom','net','ai'].includes(k)?'walk':k.endsWith('factory')?'line':'parts';
